@@ -2,22 +2,21 @@
 
 # 🏨 StayEase API
 
-### RESTful Backend for StayEase Hotel Booking System
+### RESTful Backend API for StayEase Hotel Booking Platform
 
-Built with **Laravel 12**, **PHP 8.2**, **MySQL**, and **Laravel Sanctum**
+<p align="center">
+A modern REST API built with Laravel 12 to power the StayEase Hotel Booking application.
+</p>
 
-<br>
+<p align="center">
 
-<img src="https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white">
-<img src="https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php&logoColor=white">
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
-<img src="https://img.shields.io/badge/Laravel_Sanctum-red?style=for-the-badge">
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Sanctum](https://img.shields.io/badge/Auth-Laravel%20Sanctum-blue?style=for-the-badge)
+![REST API](https://img.shields.io/badge/API-REST-success?style=for-the-badge)
 
-<br>
-
-<img src="https://img.shields.io/github/license/raply075/stayease-api?style=flat-square">
-<img src="https://img.shields.io/github/stars/raply075/stayease-api?style=flat-square">
-<img src="https://img.shields.io/github/forks/raply075/stayease-api?style=flat-square">
+</p>
 
 </div>
 
@@ -25,75 +24,28 @@ Built with **Laravel 12**, **PHP 8.2**, **MySQL**, and **Laravel Sanctum**
 
 # 📖 About
 
-StayEase API is the backend service for the StayEase Hotel Booking application.
+StayEase API is the backend service of the StayEase Hotel Booking application.
 
-It provides secure RESTful APIs for authentication, hotel management, booking, reviews, favorites, user profiles, and administrator features. The API is built using Laravel 12 following REST architecture and uses Laravel Sanctum for authentication.
+It provides secure RESTful APIs for authentication, hotel management, bookings, favorites, reviews, user profiles, and administrator features.
 
----
-
-# 🚀 Features
-
-## 🔐 Authentication
-
-- User Login
-- User Register
-- Logout
-- Laravel Sanctum Authentication
-- Role Based Access Control
+This project was developed using Laravel 12 following REST API principles.
 
 ---
 
-## 🏨 Hotel Management
+# ✨ Features
 
-- Get Hotel List
-- Hotel Detail
-- Create Hotel
-- Update Hotel
-- Delete Hotel
-- Upload Hotel Image
-
----
-
-## 📅 Booking
-
-- Create Booking
-- Booking History
-- Booking Detail
-- Booking Status
-
----
-
-## ⭐ Review
-
-- Create Review
-- Review List
-- Average Rating
-
----
-
-## ❤️ Favorite
-
-- Add Favorite
-- Remove Favorite
-- Favorite List
-
----
-
-## 👤 User
-
-- User Profile
-- Update Profile
-- Change Password
-- Delete Account
-
----
-
-## 👨‍💼 Admin
-
-- Dashboard Statistics
-- Hotel CRUD
-- Manage Users
-- Manage Bookings
+- 🔐 Authentication (Laravel Sanctum)
+- 👤 User Registration & Login
+- 🏨 Hotel Management
+- 📅 Hotel Booking
+- ❤️ Favorite Hotels
+- ⭐ Hotel Reviews
+- 👤 User Profile Management
+- 🔑 Change Password
+- 🚪 Logout All Devices
+- 🗑 Delete Account
+- 🛡 Admin Dashboard API
+- 📡 RESTful JSON Response
 
 ---
 
@@ -103,49 +55,150 @@ It provides secure RESTful APIs for authentication, hotel management, booking, r
 |-----------|------------|
 | Framework | Laravel 12 |
 | Language | PHP 8.2 |
-| Database | MySQL |
+| Database | SQLite |
 | Authentication | Laravel Sanctum |
 | ORM | Eloquent ORM |
-| API | RESTful API |
-| Dependency Manager | Composer |
+| API | REST API |
+| Testing | Postman |
 
 ---
 
-# 📂 Project Structure
+# 📁 Project Structure
 
-```text
-app
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   ├── Middleware/
+│   └── Requests/
 │
-├── Http
-│   ├── Controllers
-│   ├── Middleware
-│   └── Requests
+├── Models/
 │
-├── Models
-│
-bootstrap
-config
-database
-│
-├── factories
-├── migrations
-└── seeders
-│
-public
-resources
-routes
-storage
-tests
+database/
+├── migrations/
+├── seeders/
+└── database.sqlite
+
+routes/
+└── api.php
+
+storage/
+
+public/
 ```
 
 ---
 
-# 📌 API Endpoints
+# 🚀 Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/raply075/stayease-api.git
+```
+
+```
+cd stayease-api
+```
+
+---
+
+## Install Dependencies
+
+```bash
+composer install
+```
+
+---
+
+## Copy Environment
+
+```bash
+cp .env.example .env
+```
+
+Windows
+
+```bash
+copy .env.example .env
+```
+
+---
+
+## Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+## Create SQLite Database
+
+Create an empty file:
+
+```
+database/database.sqlite
+```
+
+or
+
+```bash
+type nul > database/database.sqlite
+```
+
+---
+
+## Configure Environment
+
+Make sure your **.env** contains:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+---
+
+## Run Migration
+
+```bash
+php artisan migrate
+```
+
+---
+
+## Start Development Server
+
+```bash
+php artisan serve
+```
+
+Server will run at
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+# 🔐 Authentication
+
+The API uses **Laravel Sanctum** for authentication.
+
+After login, every protected endpoint requires:
+
+```
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+---
+
+# 📌 Main Endpoints
 
 ## Authentication
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | POST | /api/register |
 | POST | /api/login |
 | POST | /api/logout |
@@ -155,7 +208,7 @@ tests
 ## Hotels
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | GET | /api/hotels |
 | GET | /api/hotels/{id} |
 | POST | /api/hotels |
@@ -167,27 +220,27 @@ tests
 ## Booking
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | GET | /api/bookings |
 | POST | /api/bookings |
-| GET | /api/bookings/{id} |
+| DELETE | /api/bookings/{id} |
 
 ---
 
-## Favorite
+## Favorites
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | GET | /api/favorites |
 | POST | /api/favorites |
 | DELETE | /api/favorites/{id} |
 
 ---
 
-## Review
+## Reviews
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | GET | /api/reviews |
 | POST | /api/reviews |
 
@@ -196,7 +249,7 @@ tests
 ## Profile
 
 | Method | Endpoint |
-|----------|-----------|
+|---------|----------|
 | GET | /api/profile |
 | PUT | /api/profile |
 | PUT | /api/change-password |
@@ -204,138 +257,78 @@ tests
 
 ---
 
-# ⚙️ Installation
+# 🗄 Database
 
-### Clone Repository
+The project uses **SQLite** during development.
 
-```bash
-git clone https://github.com/raply075/stayease-api.git
+Database migrations are fully managed by Laravel.
+
+```
+database/
+│
+├── migrations/
+├── factories/
+├── seeders/
+└── database.sqlite
 ```
 
 ---
 
-### Enter Project
+# 📡 API Response Example
 
-```bash
-cd stayease-api
+Success Response
+
+```json
+{
+    "success": true,
+    "message": "Login Successful",
+    "token": "1|xxxxxxxxxxxxxxxxxx",
+    "user": {
+        "id":1,
+        "name":"Admin",
+        "email":"admin@example.com"
+    }
+}
 ```
 
 ---
 
-### Install Dependency
+# 🔒 Security
 
-```bash
-composer install
-```
-
----
-
-### Copy Environment
-
-```bash
-cp .env.example .env
-```
-
----
-
-### Generate Key
-
-```bash
-php artisan key:generate
-```
-
----
-
-### Configure Database
-
-Edit your `.env`
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=stayease
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
----
-
-### Run Migration
-
-```bash
-php artisan migrate
-```
-
----
-
-### Storage Link
-
-```bash
-php artisan storage:link
-```
-
----
-
-### Start Server
-
-```bash
-php artisan serve
-```
-
----
-
-# 📦 Packages
-
-- Laravel Sanctum
-- Laravel Breeze
-- Laravel Eloquent ORM
-- Faker PHP
-
----
-
-# 🔒 Authentication
-
-This project uses **Laravel Sanctum** for secure API authentication.
-
-Every protected endpoint requires:
-
-```
-Authorization: Bearer YOUR_TOKEN
-```
-
----
-
-# 🌐 Frontend Repository
-
-👉 https://github.com/raply075/stayease-frontend
+- Laravel Sanctum Authentication
+- Request Validation
+- Password Hashing
+- Protected Routes
+- Middleware Authentication
+- CSRF Protection
+- Mass Assignment Protection
 
 ---
 
 # 🔮 Future Improvements
 
+- PostgreSQL Support
+- MySQL Support
+- Docker Deployment
+- CI/CD Pipeline
+- Swagger API Documentation
 - Email Verification
-- Forgot Password
-- Payment Gateway
-- QR Booking
-- Notification API
-- Hotel Recommendation
-- Multi Image Upload
-- API Documentation (Swagger)
+- Payment Gateway Integration
 - Unit Testing
-- Docker Support
 
 ---
 
-# 👨‍💻 Author
+# 🌐 Frontend Repository
+
+Frontend Project
+
+👉 https://github.com/raply075/stayease-frontend
+
+---
+
+# 👨‍💻 Developer
 
 **Raply Fediansyah**
-
-Undergraduate Student
-
-Faculty of Computer Science
-
-Universitas Duta Bangsa Surakarta
 
 GitHub
 
@@ -343,10 +336,16 @@ https://github.com/raply075
 
 ---
 
+# 📄 License
+
+This project is developed for educational purposes and portfolio.
+
+---
+
 <div align="center">
 
-### ⭐ If you like this project, please give it a Star ⭐
+### ⭐ If you like this project, don't forget to give it a Star ⭐
 
-Made with ❤️ using Laravel
+Made with ❤️ using Laravel 12
 
 </div>
